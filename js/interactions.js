@@ -201,6 +201,46 @@
     sp.appendChild(a);
   };
 
+
+  /* CONTENTS: every printed entry becomes a real link to its spread (matched by the book's folios) */
+  TOYS.contents = sp => {
+    const { state, go } = window.ENV;
+    const lines = $$(".ln", sp);
+    const nums = lines.filter(e => /^\d{1,2}$/.test(e.textContent.trim()) && parseFloat(e.style.getPropertyValue("--s")) > 10);
+    nums.forEach(n => {
+      // The printed folios on this page are off by one spread from Pillars onward, so link by TITLE, not number.
+      const BY_TITLE = { "who we are": "who", "what makes us": "different", "the meaning": "meaning", "brand pillars": "pillars",
+        "the ènvoque experience": "experience", "our tribe": "tribe", "a brand with a heartbeat": "heartbeat", "the legends": "heartbeat",
+        "ènvoque property": "property", "ènvoque wealth": "wealth", "ènvoque experience": "experience-div", "ènvoque lifestyle": "lifestyle", "more than a brand": "more" };
+      const yy = parseFloat(n.style.top);
+      const t0 = lines.find(e => Math.abs(parseFloat(e.style.top) - yy) < 0.9 && e !== n && parseFloat(e.style.left) > parseFloat(n.style.left));
+      const key = t0 && Object.keys(BY_TITLE).find(k => t0.textContent.trim().toLowerCase().startsWith(k));
+      const idx = key ? state.spreads.findIndex(s => s.id === BY_TITLE[key]) : -1;
+      if (idx < 0) return;
+      const y = parseFloat(n.style.top);
+      const title = lines.find(e => Math.abs(parseFloat(e.style.top) - y) < 0.9 && e !== n && parseFloat(e.style.left) > parseFloat(n.style.left));
+      if (!title) return;
+      const x0 = parseFloat(n.style.left) / 100 * W - 6, x1 = parseFloat(title.style.left) / 100 * W + (title.getBoundingClientRect().width / sp.getBoundingClientRect().width * W) + 6;
+      const y0 = y / 100 * H - 4;
+      const b = hotspot(sp, x0, y0, x1 - x0, 20, "Go to " + title.textContent.trim(), null, null, () => go(idx));
+      const on = () => { title.style.color = "#F8DF7C"; n.style.color = "#F8DF7C"; title.style.transform = "translateX(5px)"; };
+      const off = () => { title.style.color = ""; n.style.color = ""; title.style.transform = ""; };
+      title.style.transition = "color .3s, transform .5s cubic-bezier(.16,1,.3,1)"; n.style.transition = "color .3s";
+      b.addEventListener("pointerenter", on); b.addEventListener("pointerleave", off); b.addEventListener("focus", on); b.addEventListener("blur", off);
+    });
+  };
+
+  /* PROPERTY: a slow band of light travels across "Where performance meets presence" */
+  TOYS.property = sp => {
+    const l = layer(sp, "sweep");
+    l.style.cssText = `position:absolute;left:${pct(570, W)};top:${pct(345, H)};width:${pct(230, W)};height:${pct(60, H)};pointer-events:none;overflow:hidden;mix-blend-mode:soft-light`;
+    const band = document.createElement("div");
+    band.style.cssText = "position:absolute;top:-20%;bottom:-20%;width:40%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent)";
+    l.appendChild(band);
+    if (reduce) return;
+    band.animate([{ left: "-45%" }, { left: "110%" }], { duration: 3600, iterations: Infinity, delay: 600, easing: "ease-in-out" });
+  };
+
   /* ---------- mount / unmount on spread change ---------- */
   const teardown = new Map();
   const mounted = new Set();
