@@ -213,18 +213,20 @@ section{position:relative}
 .picker button{appearance:none;border:1px solid currentColor;background:transparent;color:var(--charcoal);font:600 10px/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;padding:13px 18px;border-radius:99px;cursor:pointer;transition:background .3s,color .3s,transform .4s var(--ease)}
 .picker button:hover{transform:translateY(-2px)}
 .picker button.on{background:var(--c);border-color:var(--c);color:#fff}
-.dv{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;color:#fff;overflow:hidden}
+.dv{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);color:#fff;overflow:hidden}
 .dv:nth-of-type(even) .dvv{order:2}
 .dvv{position:relative;overflow:hidden;min-height:46vh}
 .dvv .im{position:absolute;inset:-8% 0;background-size:cover;background-position:center;will-change:transform}
 .dvt{position:relative;padding:clamp(70px,11vh,130px) var(--pad);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.4vh,26px);background:var(--cs,var(--c))}
 .dvt .tag{font:600 11px/1 var(--f-b);letter-spacing:.26em;text-transform:uppercase}
-.dvt h3{font-size:clamp(40px,6vw,112px)}
+.dvt{min-width:0}
+.dvt h3{font-size:clamp(34px,3.7vw,76px);overflow-wrap:normal;hyphens:manual}
 .dvt .lede{font-size:clamp(22px,2.4vw,40px);max-width:22ch}
 .dvt .body{color:#fff;font-size:clamp(14px,1.08vw,18px);max-width:48ch}
-.inc{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.inc span{font:600 10px/1 var(--f-b);letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.55);padding:9px 13px;border-radius:99px;transition:background .3s,color .3s}
-.inc span:hover{background:#fff;color:var(--cs,var(--c))}
+.inc{display:block;margin-top:10px;padding:0;list-style:none;columns:2;column-gap:28px;font:500 13px/1.7 var(--f-b);letter-spacing:.02em}
+.inc::before{content:'Includes';display:block;font:600 10px/1 var(--f-b);letter-spacing:.24em;text-transform:uppercase;opacity:.85;margin-bottom:10px;column-span:all}
+.inc span{display:block;break-inside:avoid;padding:0 0 0 16px;position:relative}
+.inc span::before{content:'';position:absolute;left:0;top:.72em;width:7px;height:1px;background:currentColor}
 .dv.dim{opacity:.35;filter:saturate(.4);transition:opacity .6s,filter .6s}
 .dv{transition:opacity .6s,filter .6s}
 .future{font:600 10px/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;opacity:.8}
@@ -304,3 +306,12 @@ section#different .qb .num{color:#A63F27!important}
 .legend-word{font-size:clamp(30px,5.2vw,100px)}
 #close .body{color:#fff}
 #close .body p{color:#fff}
+
+.dvt .act{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;margin-top:8px;padding:14px 22px;border-radius:99px;background:#fff;color:var(--cs,var(--c));font:700 12px/1 var(--f-b);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .25s}
+.dvt .act:hover,.dvt .act:focus-visible{transform:translateX(4px)}
+.dvt .soon{font:600 11px/1.4 var(--f-b);letter-spacing:.16em;text-transform:uppercase;opacity:.9}
+@media(max-width:900px){.inc{columns:1}}
+
+.soonwrap{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.soonwrap>span{flex-basis:100%;font:600 10px/1 var(--f-b);letter-spacing:.24em;text-transform:uppercase;opacity:.8;margin-bottom:2px}
+.soonwrap button{opacity:.78}
