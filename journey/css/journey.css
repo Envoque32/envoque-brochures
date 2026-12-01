@@ -48,8 +48,8 @@ section{position:relative}
 
 /* ---------- 0 INTRO ---------- */
 #intro{height:100vh;min-height:620px;overflow:hidden;background:#3a0f2a}
-#intro .art{display:none;position:absolute;inset:-4%;background:url(../assets/img/cover.jpg?v=202612011055) center/cover no-repeat;filter:blur(38px) saturate(1.15) brightness(.62);transform:scale(1.04) translate3d(var(--mx,0),var(--my,0),0);will-change:transform}
-#intro .full{position:absolute;inset:0;width:100%;height:100%;background:url(../assets/img/cover-wide.jpg?v=202612011055) 50% 22%/cover no-repeat;transform:scale(1.02) translate3d(calc(var(--mx,0px) * -.35),calc(var(--my,0px) * -.35),0);will-change:transform;-webkit-mask-image:none;mask-image:none}
+#intro .art{display:none;position:absolute;inset:-4%;background:url(../assets/img/cover.jpg?v=202612011240) center/cover no-repeat;filter:blur(38px) saturate(1.15) brightness(.62);transform:scale(1.04) translate3d(var(--mx,0),var(--my,0),0);will-change:transform}
+#intro .full{position:absolute;inset:0;width:100%;height:100%;background:url(../assets/img/cover-wide.jpg?v=202612011240) 50% 22%/cover no-repeat;transform:scale(1.02) translate3d(calc(var(--mx,0px) * -.35),calc(var(--my,0px) * -.35),0);will-change:transform;-webkit-mask-image:none;mask-image:none}
 #intro .wash{position:absolute;inset:0;background:linear-gradient(270deg,rgba(35,12,30,.78) 0%,rgba(35,12,30,.55) 34%,rgba(35,12,30,0) 62%),linear-gradient(180deg,rgba(35,12,30,.10),rgba(35,12,30,0) 28%,rgba(35,12,30,.55) 100%)}
 #intro .wrap{position:absolute;inset:0 0 0 auto;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad) 0 0;width:min(46vw,760px);text-align:left}
 #intro h1{font-size:min(calc(min(46vw,760px) - var(--pad)) / 9.6,calc((100vw - 2 * var(--pad)) / 9.7));display:flex;flex-direction:column}
@@ -319,7 +319,7 @@ section#different .qb .num{color:#A63F27!important}
 
 /* intro on narrow / portrait screens: the portrait cover fills the stage, headline sits over its calm lower third */
 @media (max-width:900px),(max-aspect-ratio:1/1){
-  #intro .full{inset:0 0 auto 0;width:100%;height:auto;aspect-ratio:1457/2067;max-height:78%;background:url(../assets/img/cover.jpg?v=202612011055) 50% 0/contain no-repeat;transform:none;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+  #intro .full{inset:0 0 auto 0;width:100%;height:auto;aspect-ratio:1457/2067;max-height:78%;background:url(../assets/img/cover.jpg?v=202612011240) 50% 0/contain no-repeat;transform:none;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
   #intro .art{display:block}
   #intro .wash{background:linear-gradient(180deg,rgba(35,12,30,.15),rgba(35,12,30,0) 35%,rgba(35,12,30,.72) 70%,rgba(35,12,30,.92))}
   #intro .wrap{inset:0;width:100%;justify-content:flex-end;padding:0 var(--pad) clamp(60px,10vh,110px)}
@@ -338,7 +338,7 @@ section#different .qb .num{color:#A63F27!important}
   --lh-display:.98;                        /* stacked display lines never touch */
 }
 /* 1. floor: nothing ships under 12px (rail chapter name is the one fixed 11px utility label) */
-.eyebrow,.cloud .lbl,.tag,.soon,.vc .k,.vc .d,.num,.pillars .n,#pillars .n,.meaning-grid b,#tribe b,#heart b,#divisions button,#divisions button span,#close .legal,#close span,.k{font-size:var(--t-label)!important;line-height:1.35}
+.eyebrow,.cloud .lbl,.tag,.soon,.vc .k,.vc .d,.num,.pillars .n,#pillars .n,.meaning-grid b,#tribe b,#heart b,#divisions button,#divisions button span,#close .legal,#close .foot span,.k{font-size:var(--t-label)!important;line-height:1.35}
 .eyebrow,.cloud .lbl{letter-spacing:.2em}
 #divisions .tag,#divisions .soon{font-size:var(--t-label)!important;letter-spacing:.14em}
 #divisions button{font-size:var(--t-small)!important;letter-spacing:.04em}
@@ -386,8 +386,8 @@ ul.mission li{gap:clamp(14px,2vw,24px)}
 .soon,#divisions .soon,#divisions span.soon,.dv .soon{font-size:13px!important;letter-spacing:.14em}
 .pron b,#meaning .pron b,b.verb{font-size:var(--floor)!important}
 .beat .eyebrow,#manifesto .eyebrow,#manifesto span.eyebrow,.eyebrow{font-size:max(var(--floor),var(--t-label))!important}
-#manifesto span,#manifesto .tag,#manifesto .chap{font-size:max(var(--floor),11.5px)}
-#close span,#close .legal,#close small{font-size:var(--floor)!important}
+#manifesto .tag,#manifesto .chap{font-size:max(var(--floor),11.5px)}
+#close .foot span,#close .legal,#close small{font-size:var(--floor)!important}
 small,sub,sup,figcaption,.cap,.meta{font-size:max(var(--floor),.85em)}
 .soonwrap>span,.soonwrap span{font-size:13px!important;letter-spacing:.2em;opacity:.9}
 
@@ -433,3 +433,15 @@ small,sub,sup,figcaption,.cap,.meta{font-size:max(var(--floor),.85em)}
 .sup{display:block;margin-top:clamp(22px,3.4vh,40px);font-family:var(--f-b);font-style:normal;font-weight:300;font-size:clamp(18px,1.7vw,28px);line-height:1.5;letter-spacing:0;max-width:40ch;color:rgba(255,255,255,.92)}
 .beat .big .sup{font-size:clamp(18px,1.8vw,30px)!important;max-width:42ch}
 .fabric .sup{font-size:clamp(17px,1.5vw,25px)!important;max-width:44ch}
+
+
+/* ---- CHAPTER 9 HEADLINE: "This is more than a brand." (fix 1 Dec 2026) ----
+   The 12px label floor had been written against bare #close span and shrank the two headline lines to 12px.
+   Floor rules now name only the real small labels (.foot span), and the headline sizes itself explicitly. */
+#close h2.huge{font-size:calc((100vw - 2 * var(--pad)) / 9.5)!important;line-height:1.02!important;letter-spacing:-.04em;max-width:100%;margin:0}
+#close h2.huge>span{display:block!important;white-space:nowrap!important;font-size:1em!important;line-height:inherit!important;letter-spacing:inherit;max-width:100%;white-space:normal;overflow-wrap:normal}
+#close h2.huge>span.l2{font-size:1em!important;line-height:1.04!important;margin-top:.04em;letter-spacing:-.05em}
+/* italic second line carries its weight on narrow screens: the Ivy face sets small beside wide Panchang */
+@media (max-width:900px){#close h2.huge>span.l2{font-size:1.28em!important;margin-top:.1em;line-height:1!important}}
+@media (min-width:901px){#close h2.huge>span.l2{font-size:1.12em!important;margin-top:.06em}}
+#manifesto .mfoot span{font-size:max(var(--floor),11.5px)!important;letter-spacing:.2em}
