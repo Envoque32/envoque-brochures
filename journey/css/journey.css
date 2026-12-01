@@ -48,11 +48,11 @@ section{position:relative}
 
 /* ---------- 0 INTRO ---------- */
 #intro{height:100vh;min-height:620px;overflow:hidden;background:#3a0f2a}
-#intro .art{position:absolute;inset:-4%;background:url(../assets/img/cover.jpg) center/cover no-repeat;filter:blur(38px) saturate(1.15) brightness(.62);transform:scale(1.04) translate3d(var(--mx,0),var(--my,0),0);will-change:transform}
-#intro .full{position:absolute;top:0;bottom:0;right:clamp(0px,4vw,90px);width:auto;height:100%;aspect-ratio:1457/2067;background:url(../assets/img/cover.jpg) center/contain no-repeat;transform:translate3d(calc(var(--mx,0px) * -.35),calc(var(--my,0px) * -.35),0);will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%)}
-#intro .wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,12,30,.82) 0%,rgba(35,12,30,.55) 38%,rgba(35,12,30,0) 62%),linear-gradient(180deg,rgba(35,12,30,.18),rgba(35,12,30,0) 30%,rgba(35,12,30,.5) 100%)}
-#intro .wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);width:min(58vw,calc(100vw - 100vh * .705 - 4vw))}
-#intro h1{font-size:min(calc((100vw - 2 * var(--pad)) / 9.7),calc((min(58vw,100vw - 100vh * .705 - 4vw) - var(--pad) - 2vw) / 9.6));display:flex;flex-direction:column}
+#intro .art{display:none;position:absolute;inset:-4%;background:url(../assets/img/cover.jpg) center/cover no-repeat;filter:blur(38px) saturate(1.15) brightness(.62);transform:scale(1.04) translate3d(var(--mx,0),var(--my,0),0);will-change:transform}
+#intro .full{position:absolute;inset:0;width:100%;height:100%;background:url(../assets/img/cover-wide.jpg) 50% 22%/cover no-repeat;transform:scale(1.02) translate3d(calc(var(--mx,0px) * -.35),calc(var(--my,0px) * -.35),0);will-change:transform;-webkit-mask-image:none;mask-image:none}
+#intro .wash{position:absolute;inset:0;background:linear-gradient(270deg,rgba(35,12,30,.78) 0%,rgba(35,12,30,.55) 34%,rgba(35,12,30,0) 62%),linear-gradient(180deg,rgba(35,12,30,.10),rgba(35,12,30,0) 28%,rgba(35,12,30,.55) 100%)}
+#intro .wrap{position:absolute;inset:0 0 0 auto;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad) 0 0;width:min(46vw,760px);text-align:left}
+#intro h1{font-size:min(calc(min(46vw,760px) - var(--pad)) / 9.6,calc((100vw - 2 * var(--pad)) / 9.7));display:flex;flex-direction:column}
 #intro h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
 #intro h1 .l>span{display:block;transform:translateY(105%);transition:transform 1.5s var(--ease)}
 #intro.go h1 .l>span{transform:none}
@@ -319,8 +319,46 @@ section#different .qb .num{color:#A63F27!important}
 
 /* intro on narrow / portrait screens: the portrait cover fills the stage, headline sits over its calm lower third */
 @media (max-width:900px),(max-aspect-ratio:1/1){
-  #intro .full{right:0;left:0;top:0;bottom:auto;width:100%;height:auto;aspect-ratio:1457/2067;max-height:78%;background-size:contain;background-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+  #intro .full{inset:0 0 auto 0;width:100%;height:auto;aspect-ratio:1457/2067;max-height:78%;background:url(../assets/img/cover.jpg) 50% 0/contain no-repeat;transform:none;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+  #intro .art{display:block}
   #intro .wash{background:linear-gradient(180deg,rgba(35,12,30,.15),rgba(35,12,30,0) 35%,rgba(35,12,30,.72) 70%,rgba(35,12,30,.92))}
-  #intro .wrap{width:100%;justify-content:flex-end;padding:0 var(--pad) clamp(60px,10vh,110px)}
+  #intro .wrap{inset:0;width:100%;justify-content:flex-end;padding:0 var(--pad) clamp(60px,10vh,110px)}
   #intro h1{font-size:calc((100vw - 2 * var(--pad)) / 9.7)}
 }
+
+/* ============================================================
+   TYPE REFINEMENT LAYER (audit, 30 Nov 2026)
+   One system, not patches: floor, hierarchy, leading, wrapping.
+   ============================================================ */
+:root{
+  --t-label:clamp(12px,.86vw,13.5px);      /* eyebrows, tags, counters */
+  --t-small:clamp(13px,.95vw,15px);        /* captions, meta */
+  --t-body:clamp(16px,1.18vw,19px);        /* all supporting paragraphs */
+  --lh-body:1.62;
+  --lh-display:.98;                        /* stacked display lines never touch */
+}
+/* 1. floor: nothing ships under 12px (rail chapter name is the one fixed 11px utility label) */
+.eyebrow,.cloud .lbl,.tag,.soon,.vc .k,.vc .d,.num,.pillars .n,#pillars .n,.meaning-grid b,#tribe b,#heart b,#divisions button,#divisions button span,#close .legal,#close span,.k{font-size:var(--t-label)!important;line-height:1.35}
+.eyebrow,.cloud .lbl{letter-spacing:.2em}
+#divisions .tag,#divisions .soon{font-size:var(--t-label)!important;letter-spacing:.14em}
+#divisions button{font-size:var(--t-small)!important;letter-spacing:.04em}
+#divisions button span{font-size:var(--t-label)!important}
+#close a.cta,#divisions a.act{font-size:var(--t-small)!important;letter-spacing:.1em}
+/* 2. supporting copy stands up beside the display type */
+section p,section li,.vc .d,#meaning .meaning-grid p,#pillars .pl p,#experience .cols p,#tribe p,#heart p,#divisions .dv p,#divisions .dv li{font-size:var(--t-body)!important;line-height:var(--lh-body)!important;max-width:46ch}
+#manifesto p,#manifesto .sub{max-width:52ch}
+/* 3. display leading floor */
+.pan,h1,h2,h3{line-height:var(--lh-display)}
+#close h2,#close .big{line-height:.98!important}
+#manifesto .beat h2,#manifesto .beat .pan{line-height:1.02}
+/* 4. wrapping: no orphans, balanced headlines */
+h1,h2,h3,.lede,.pan,.ivy{text-wrap:balance}
+p,li,.sub{text-wrap:pretty}
+/* 5. Heartbeat: headline fitted to its column, real gutter before LEGENDS */
+#heart .pin{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(48px,6vw,120px)}
+#heart .hl h2{font-size:clamp(30px,4.1vw,76px)!important;line-height:1.02!important;max-width:100%}
+#heart .hl p{margin-top:clamp(20px,3vh,36px)}
+/* mission list: label slot sized to the label (it was a fixed 74px), flex row kept, never shrinks into the sentence */
+ul.mission li b{flex:0 0 auto;min-width:calc(6ch + .2em * 6 + 1.2em);letter-spacing:.16em;line-height:1.2}
+ul.mission li{gap:clamp(14px,2vw,24px)}
+@media (max-width:520px){ul.mission li{flex-direction:column;gap:8px;align-items:flex-start}ul.mission li b{min-width:0}}
