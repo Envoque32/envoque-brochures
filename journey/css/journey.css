@@ -48,8 +48,8 @@ section{position:relative}
 
 /* ---------- 0 INTRO ---------- */
 #intro{height:100vh;min-height:620px;overflow:hidden;background:#3a0f2a}
-#intro .art{display:none;position:absolute;inset:-4%;background:url(../assets/img/cover.jpg?v=202612010104) center/cover no-repeat;filter:blur(38px) saturate(1.15) brightness(.62);transform:scale(1.04) translate3d(var(--mx,0),var(--my,0),0);will-change:transform}
-#intro .full{position:absolute;inset:0;width:100%;height:100%;background:url(../assets/img/cover-wide.jpg?v=202612010104) 50% 22%/cover no-repeat;transform:scale(1.02) translate3d(calc(var(--mx,0px) * -.35),calc(var(--my,0px) * -.35),0);will-change:transform;-webkit-mask-image:none;mask-image:none}
+#intro .art{display:none;position:absolute;inset:-4%;background:url(../assets/img/cover.jpg?v=202612011055) center/cover no-repeat;filter:blur(38px) saturate(1.15) brightness(.62);transform:scale(1.04) translate3d(var(--mx,0),var(--my,0),0);will-change:transform}
+#intro .full{position:absolute;inset:0;width:100%;height:100%;background:url(../assets/img/cover-wide.jpg?v=202612011055) 50% 22%/cover no-repeat;transform:scale(1.02) translate3d(calc(var(--mx,0px) * -.35),calc(var(--my,0px) * -.35),0);will-change:transform;-webkit-mask-image:none;mask-image:none}
 #intro .wash{position:absolute;inset:0;background:linear-gradient(270deg,rgba(35,12,30,.78) 0%,rgba(35,12,30,.55) 34%,rgba(35,12,30,0) 62%),linear-gradient(180deg,rgba(35,12,30,.10),rgba(35,12,30,0) 28%,rgba(35,12,30,.55) 100%)}
 #intro .wrap{position:absolute;inset:0 0 0 auto;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad) 0 0;width:min(46vw,760px);text-align:left}
 #intro h1{font-size:min(calc(min(46vw,760px) - var(--pad)) / 9.6,calc((100vw - 2 * var(--pad)) / 9.7));display:flex;flex-direction:column}
@@ -319,7 +319,7 @@ section#different .qb .num{color:#A63F27!important}
 
 /* intro on narrow / portrait screens: the portrait cover fills the stage, headline sits over its calm lower third */
 @media (max-width:900px),(max-aspect-ratio:1/1){
-  #intro .full{inset:0 0 auto 0;width:100%;height:auto;aspect-ratio:1457/2067;max-height:78%;background:url(../assets/img/cover.jpg?v=202612010104) 50% 0/contain no-repeat;transform:none;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+  #intro .full{inset:0 0 auto 0;width:100%;height:auto;aspect-ratio:1457/2067;max-height:78%;background:url(../assets/img/cover.jpg?v=202612011055) 50% 0/contain no-repeat;transform:none;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
   #intro .art{display:block}
   #intro .wash{background:linear-gradient(180deg,rgba(35,12,30,.15),rgba(35,12,30,0) 35%,rgba(35,12,30,.72) 70%,rgba(35,12,30,.92))}
   #intro .wrap{inset:0;width:100%;justify-content:flex-end;padding:0 var(--pad) clamp(60px,10vh,110px)}
@@ -345,7 +345,8 @@ section#different .qb .num{color:#A63F27!important}
 #divisions button span{font-size:var(--t-label)!important}
 #close a.cta,#divisions a.act{font-size:var(--t-small)!important;letter-spacing:.1em}
 /* 2. supporting copy stands up beside the display type */
-section p,section li,.vc .d,#meaning .meaning-grid p,#pillars .pl p,#experience .cols p,#tribe p,#heart p,#divisions .dv p,#divisions .dv li{font-size:var(--t-body)!important;line-height:var(--lh-body)!important;max-width:46ch}
+/* body copy only: bare paragraphs, .d descriptions, .reveal supporting lines, mission items. Display classes are restored below. */
+section p:not(.big):not(.lede):not(.ivy):not(.sym):not(.sig):not(.reply),section li,.vc .d{font-size:var(--t-body)!important;line-height:var(--lh-body)!important;max-width:52ch}
 #manifesto p,#manifesto .sub{max-width:52ch}
 /* 3. display leading floor */
 .pan,h1,h2,h3{line-height:var(--lh-display)}
@@ -362,3 +363,73 @@ p,li,.sub{text-wrap:pretty}
 ul.mission li b{flex:0 0 auto;min-width:calc(6ch + .2em * 6 + 1.2em);letter-spacing:.16em;line-height:1.2}
 ul.mission li{gap:clamp(14px,2vw,24px)}
 @media (max-width:520px){ul.mission li{flex-direction:column;gap:8px;align-items:flex-start}ul.mission li b{min-width:0}}
+
+/* ---- display type restored (space pass, 1 Dec 2026): statement lines fill their column ---- */
+.beat .big{font-size:clamp(36px,6.4vw,128px)!important;line-height:1.02!important;max-width:19ch!important}
+.beat .big.pan{font-size:clamp(34px,7.4vw,150px)!important;max-width:none!important}
+.lede{font-size:clamp(24px,3vw,46px)!important;line-height:1.18!important;max-width:none}
+#different .lead .lede{font-size:clamp(34px,5.4vw,96px)!important;max-width:20ch!important}
+.pl .lede{font-size:clamp(22px,2.2vw,36px)!important;max-width:24ch!important}
+.dv-intro .lede{font-size:clamp(34px,5.4vw,100px)!important;max-width:19ch!important}
+.dvt .lede{font-size:clamp(22px,2.4vw,40px)!important;max-width:24ch!important}
+.pull .ivy{font-size:clamp(30px,4.6vw,84px)!important;max-width:24ch!important;line-height:1.04!important}
+.closer .ivy{font-size:clamp(34px,5.6vw,104px)!important;max-width:20ch!important;line-height:1.04!important}
+#experience .sym{font-size:clamp(34px,6vw,112px)!important;line-height:1!important;max-width:16ch!important}
+#close .sig{font-size:clamp(28px,4.4vw,82px)!important;line-height:1.05!important;max-width:22ch!important}
+.cloud .reply{font-size:clamp(20px,2.4vw,40px)!important;line-height:1.15!important;max-width:30ch!important}
+.fabric .ivy{font-size:clamp(28px,4.2vw,76px)!important;max-width:26ch!important;line-height:1.04!important}
+
+/* ---- READABILITY FLOOR (Troy, 1 Dec 2026): nothing under 8pt. We hold 12px (9pt) for margin. ---- */
+:root{--floor:12px}
+.chapnow,.chapnow *,#chapname{font-size:var(--floor)!important;letter-spacing:.2em}
+.rail a span{font-size:var(--floor)!important;letter-spacing:.16em}
+.soon,#divisions .soon,#divisions span.soon,.dv .soon{font-size:13px!important;letter-spacing:.14em}
+.pron b,#meaning .pron b,b.verb{font-size:var(--floor)!important}
+.beat .eyebrow,#manifesto .eyebrow,#manifesto span.eyebrow,.eyebrow{font-size:max(var(--floor),var(--t-label))!important}
+#manifesto span,#manifesto .tag,#manifesto .chap{font-size:max(var(--floor),11.5px)}
+#close span,#close .legal,#close small{font-size:var(--floor)!important}
+small,sub,sup,figcaption,.cap,.meta{font-size:max(var(--floor),.85em)}
+.soonwrap>span,.soonwrap span{font-size:13px!important;letter-spacing:.2em;opacity:.9}
+
+/* ---- SPACE PASS (Troy, 1 Dec 2026): size supporting copy to the room it has. Dense blocks stay 17-19px; blocks with wide
+   empty fields scale to 20-26px, never so large they compete with the display line above them. ---- */
+:root{--t-room:clamp(18px,1.55vw,26px);--t-roomL:clamp(19px,1.8vw,30px)}
+#experience .cols p:not(.lede),#experience .body p{font-size:var(--t-roomL)!important;line-height:1.5!important;max-width:34ch!important}
+#experience .cols .lede{font-size:clamp(28px,3.1vw,56px)!important;max-width:16ch!important}
+#meaning .mission li{font-size:var(--t-room)!important;line-height:1.45!important;max-width:none!important}
+#meaning .mission li b{font-size:max(var(--floor),.62em)!important}
+#meaning .meaning-grid p:not(.lede):not(.d){font-size:var(--t-room)!important;line-height:1.55!important;max-width:44ch!important}
+#meaning .vc .d{font-size:var(--t-room)!important;max-width:44ch!important}
+#pillars .pl p:not(.lede){font-size:var(--t-room)!important;line-height:1.55!important;max-width:40ch!important}
+#different p.reveal,#different .qb p{font-size:var(--t-room)!important;line-height:1.5!important;max-width:32ch!important}
+#tribe p:not(.reply):not(.ivy){font-size:var(--t-room)!important;line-height:1.55!important;max-width:42ch!important}
+#heart .hl p,#heart p:not(.ivy){font-size:var(--t-room)!important;line-height:1.55!important;max-width:44ch!important}
+#heart .hd,#heart .vdesc,#heart #vdesc{font-size:var(--t-room)!important;max-width:34ch!important}
+#divisions .dv-intro p:not(.lede),#divisions .dv-intro .sub{font-size:var(--t-room)!important;line-height:1.55!important;max-width:46ch!important}
+#divisions .dvt .body,#divisions .dvt p.body{font-size:max(17px,clamp(16px,1.35vw,22px))!important;line-height:1.6!important;max-width:48ch!important}
+#close p:not(.sig):not(.lede){font-size:var(--t-room)!important;line-height:1.55!important;max-width:44ch!important}
+#manifesto p:not(.big){font-size:var(--t-room)!important;line-height:1.55!important}
+
+/* ---- SPACE PASS 2: ledes under big headings scale up into their empty fields (always smaller than the heading above) ---- */
+#meaning .lede{font-size:clamp(28px,3.6vw,66px)!important;line-height:1.14!important;max-width:30ch!important}
+#meaning .lede[style]{max-width:30ch!important}
+#pillars .pl .lede{font-size:clamp(24px,2.7vw,46px)!important;line-height:1.16!important;max-width:24ch!important}
+#pillars .lede{font-size:clamp(24px,2.5vw,44px)!important}
+#experience .cols .lede{font-size:clamp(30px,3.4vw,62px)!important;max-width:15ch!important}
+#divisions .dvt .lede{font-size:clamp(26px,2.9vw,50px)!important;line-height:1.14!important;max-width:20ch!important}
+#close .lede{font-size:clamp(30px,3.5vw,64px)!important;line-height:1.1!important;max-width:24ch!important}
+#tribe .reply{font-size:clamp(26px,3vw,52px)!important;max-width:30ch!important}
+
+/* ---- SPACE PASS 3: the service list and tags sit in open panels, so they carry real size, not label size ---- */
+#divisions .inc{font-size:clamp(15px,1.25vw,20px)!important;line-height:1.75!important;column-gap:clamp(24px,3vw,48px)}
+#divisions .inc span{font-size:clamp(15px,1.25vw,20px)!important;padding-left:20px}
+#divisions .inc span::before{width:9px;top:.78em}
+#divisions .inc::before{font-size:max(13px,.8vw)!important;letter-spacing:.22em;margin-bottom:12px}
+#divisions .dvt .tag{font-size:max(13px,.9vw)!important;letter-spacing:.18em}
+#divisions .dvt .act{font-size:max(13px,.95vw)!important;padding:16px 26px}
+#divisions .dvt .soon{font-size:max(13px,.95vw)!important}
+
+/* ---- HIERARCHY: a headline sentence and its supporting copy are two voices, not one shout ---- */
+.sup{display:block;margin-top:clamp(22px,3.4vh,40px);font-family:var(--f-b);font-style:normal;font-weight:300;font-size:clamp(18px,1.7vw,28px);line-height:1.5;letter-spacing:0;max-width:40ch;color:rgba(255,255,255,.92)}
+.beat .big .sup{font-size:clamp(18px,1.8vw,30px)!important;max-width:42ch}
+.fabric .sup{font-size:clamp(17px,1.5vw,25px)!important;max-width:44ch}
